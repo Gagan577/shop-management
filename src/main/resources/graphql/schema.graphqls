@@ -1,0 +1,225 @@
+# Shop Management System GraphQL Schema
+
+# Types
+type Product {
+    id: ID!
+    sku: String!
+    name: String!
+    description: String
+    price: Float!
+    quantity: Int!
+    category: String
+    brand: String
+    supplierId: ID
+    supplierName: String
+    minStockThreshold: Int
+    isActive: Boolean
+}
+
+type Supplier {
+    id: ID!
+    code: String!
+    name: String!
+    contactPerson: String
+    email: String
+    phone: String
+    address: String
+    city: String
+    country: String
+    status: SupplierStatus
+    notes: String
+}
+
+type Customer {
+    id: ID!
+    customerCode: String!
+    firstName: String!
+    lastName: String!
+    email: String!
+    phone: String
+    address: String
+    city: String
+    postalCode: String
+    country: String
+    loyaltyPoints: Int
+    loyaltyTier: LoyaltyTier
+    isActive: Boolean
+}
+
+type SalesTransaction {
+    id: ID!
+    transactionNumber: String!
+    customerId: ID
+    customerName: String
+    employeeId: ID
+    employeeName: String
+    subtotal: Float!
+    discountAmount: Float
+    taxAmount: Float
+    totalAmount: Float!
+    paymentMethod: PaymentMethod
+    status: TransactionStatus
+    loyaltyPointsEarned: Int
+    loyaltyPointsUsed: Int
+    transactionDate: String
+    items: [TransactionItem]
+}
+
+type TransactionItem {
+    id: ID!
+    productId: ID!
+    productName: String
+    productSku: String
+    quantity: Int!
+    unitPrice: Float!
+    discountAmount: Float
+    totalPrice: Float!
+}
+
+type Feedback {
+    id: ID!
+    customerId: ID!
+    customerName: String
+    productId: ID
+    productName: String
+    rating: Int!
+    title: String
+    comment: String
+    feedbackType: FeedbackType
+    status: FeedbackStatus
+    isVerifiedPurchase: Boolean
+    createdAt: String
+}
+
+type RevenueReport {
+    reportDate: String
+    startDate: String
+    endDate: String
+    totalRevenue: Float
+    totalTransactions: Int
+    averageTransactionValue: Float
+    topSellingProducts: [TopProduct]
+}
+
+type TopProduct {
+    productId: ID!
+    productName: String
+    quantitySold: Int
+    revenue: Float
+}
+
+# Enums
+enum SupplierStatus {
+    PENDING
+    APPROVED
+    REJECTED
+    SUSPENDED
+}
+
+enum LoyaltyTier {
+    BRONZE
+    SILVER
+    GOLD
+    PLATINUM
+}
+
+enum PaymentMethod {
+    CASH
+    CREDIT_CARD
+    DEBIT_CARD
+    MOBILE_PAYMENT
+    LOYALTY_POINTS
+}
+
+enum TransactionStatus {
+    PENDING
+    COMPLETED
+    CANCELLED
+    REFUNDED
+}
+
+enum FeedbackType {
+    PRODUCT_REVIEW
+    SERVICE_FEEDBACK
+    COMPLAINT
+    SUGGESTION
+    GENERAL
+}
+
+enum FeedbackStatus {
+    PENDING
+    REVIEWED
+    RESPONDED
+    RESOLVED
+}
+
+# Input Types
+input ProductFilterInput {
+    category: String
+    brand: String
+    minPrice: Float
+    maxPrice: Float
+    inStock: Boolean
+    searchTerm: String
+}
+
+input ProductInput {
+    sku: String!
+    name: String!
+    description: String
+    price: Float!
+    quantity: Int!
+    category: String
+    brand: String
+    supplierId: ID
+    minStockThreshold: Int
+}
+
+# Queries
+type Query {
+    # Product queries
+    products(filter: ProductFilterInput): [Product]
+    product(id: ID!): Product
+    productBySku(sku: String!): Product
+    productsByCategory(category: String!): [Product]
+    productsByBrand(brand: String!): [Product]
+    lowStockProducts: [Product]
+    searchProducts(term: String!): [Product]
+    allCategories: [String]
+    allBrands: [String]
+    
+    # Supplier queries
+    suppliers: [Supplier]
+    supplier(id: ID!): Supplier
+    supplierByCode(code: String!): Supplier
+    
+    # Customer queries
+    customers: [Customer]
+    customer(id: ID!): Customer
+    customerByEmail(email: String!): Customer
+    customersByLoyaltyTier(tier: LoyaltyTier!): [Customer]
+    
+    # Transaction queries
+    transactions(startDate: String, endDate: String): [SalesTransaction]
+    transaction(id: ID!): SalesTransaction
+    transactionByNumber(number: String!): SalesTransaction
+    transactionsByCustomer(customerId: ID!): [SalesTransaction]
+    
+    # Feedback queries
+    feedback(productId: ID): [Feedback]
+    feedbackById(id: ID!): Feedback
+    productRating(productId: ID!): Float
+    
+    # Revenue queries
+    dailyRevenue(date: String!): RevenueReport
+    monthlyRevenue(year: Int!, month: Int!): RevenueReport
+}
+
+# Mutations
+type Mutation {
+    # Product mutations
+    createProduct(input: ProductInput!): Product
+    updateProduct(id: ID!, input: ProductInput!): Product
+    deleteProduct(id: ID!): Boolean
+    updateProductStock(id: ID!, quantity: Int!): Product
+}

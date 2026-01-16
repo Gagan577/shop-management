@@ -1,0 +1,979 @@
+{
+  "info": {
+    "_postman_id": "shop-management-api-collection",
+    "name": "Shop Management System API",
+    "description": "Complete API collection for the Shop Management System including REST, GraphQL, and SOAP endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    },
+    {
+      "key": "graphqlUrl",
+      "value": "http://localhost:8080/api/graphql",
+      "type": "string"
+    },
+    {
+      "key": "soapUrl",
+      "value": "http://localhost:8080/api/ws",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Products",
+      "description": "Product inventory management endpoints",
+      "item": [
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "products"]
+            }
+          }
+        },
+        {
+          "name": "Get Product by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/products/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "products", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Product by SKU",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/products/sku/PROD-001",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "products", "sku", "PROD-001"]
+            }
+          }
+        },
+        {
+          "name": "Search Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/products/search?term=laptop",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "products", "search"],
+              "query": [{"key": "term", "value": "laptop"}]
+            }
+          }
+        },
+        {
+          "name": "Get Products by Category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/products/category/Electronics",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "products", "category", "Electronics"]
+            }
+          }
+        },
+        {
+          "name": "Get Low Stock Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/products/low-stock",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "products", "low-stock"]
+            }
+          }
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"PROD-001\",\n  \"name\": \"Laptop Dell XPS 15\",\n  \"description\": \"High-performance laptop for professionals\",\n  \"price\": 1499.99,\n  \"quantity\": 50,\n  \"category\": \"Electronics\",\n  \"brand\": \"Dell\",\n  \"minStockThreshold\": 10\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "products"]
+            }
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"PROD-001\",\n  \"name\": \"Laptop Dell XPS 15 (Updated)\",\n  \"description\": \"High-performance laptop for professionals - 2024 Edition\",\n  \"price\": 1599.99,\n  \"quantity\": 45,\n  \"category\": \"Electronics\",\n  \"brand\": \"Dell\",\n  \"minStockThreshold\": 10\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/products/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "products", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Stock",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/products/1/stock?quantity=100",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "products", "1", "stock"],
+              "query": [{"key": "quantity", "value": "100"}]
+            }
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/products/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "products", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Suppliers",
+      "description": "Supplier onboarding and management endpoints",
+      "item": [
+        {
+          "name": "Get All Suppliers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/suppliers",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "suppliers"]
+            }
+          }
+        },
+        {
+          "name": "Get Supplier by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/suppliers/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "suppliers", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Supplier",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"SUP-001\",\n  \"name\": \"Tech Supplies Inc.\",\n  \"contactPerson\": \"John Smith\",\n  \"email\": \"john@techsupplies.com\",\n  \"phone\": \"+1-555-0100\",\n  \"address\": \"123 Tech Street\",\n  \"city\": \"San Francisco\",\n  \"country\": \"USA\",\n  \"notes\": \"Premium supplier for electronics\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/suppliers",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "suppliers"]
+            }
+          }
+        },
+        {
+          "name": "Approve Supplier",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/suppliers/1/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "suppliers", "1", "approve"]
+            }
+          }
+        },
+        {
+          "name": "Reject Supplier",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/suppliers/1/reject",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "suppliers", "1", "reject"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "description": "Customer profile and loyalty management",
+      "item": [
+        {
+          "name": "Get All Customers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/customers",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "customers"]
+            }
+          }
+        },
+        {
+          "name": "Get Customer by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/customers/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "customers", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Doe\",\n  \"email\": \"jane.doe@example.com\",\n  \"phone\": \"+1-555-0200\",\n  \"address\": \"456 Main Street\",\n  \"city\": \"New York\",\n  \"postalCode\": \"10001\",\n  \"country\": \"USA\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/customers",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "customers"]
+            }
+          }
+        },
+        {
+          "name": "Add Loyalty Points",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/customers/1/loyalty/add?points=500",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "customers", "1", "loyalty", "add"],
+              "query": [{"key": "points", "value": "500"}]
+            }
+          }
+        },
+        {
+          "name": "Redeem Loyalty Points",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/customers/1/loyalty/redeem?points=100",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "customers", "1", "loyalty", "redeem"],
+              "query": [{"key": "points", "value": "100"}]
+            }
+          }
+        },
+        {
+          "name": "Get Customers by Loyalty Tier",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/customers/loyalty-tier/GOLD",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "customers", "loyalty-tier", "GOLD"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sales Transactions",
+      "description": "Sales transaction processing",
+      "item": [
+        {
+          "name": "Get All Transactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/transactions",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "transactions"]
+            }
+          }
+        },
+        {
+          "name": "Get Transaction by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/transactions/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "transactions", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Transaction",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": 1,\n  \"employeeId\": 1,\n  \"paymentMethod\": \"CREDIT_CARD\",\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"productId\": 2,\n      \"quantity\": 1\n    }\n  ],\n  \"couponCode\": \"SUMMER20\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/transactions",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "transactions"]
+            }
+          }
+        },
+        {
+          "name": "Complete Transaction",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/transactions/1/complete",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "transactions", "1", "complete"]
+            }
+          }
+        },
+        {
+          "name": "Cancel Transaction",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/transactions/1/cancel",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "transactions", "1", "cancel"]
+            }
+          }
+        },
+        {
+          "name": "Get Transactions by Date Range",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/transactions/date-range?startDate=2024-01-01T00:00:00&endDate=2024-12-31T23:59:59",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "transactions", "date-range"],
+              "query": [
+                {"key": "startDate", "value": "2024-01-01T00:00:00"},
+                {"key": "endDate", "value": "2024-12-31T23:59:59"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "description": "Employee management",
+      "item": [
+        {
+          "name": "Get All Employees",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/employees",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "employees"]
+            }
+          }
+        },
+        {
+          "name": "Create Employee",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Michael\",\n  \"lastName\": \"Johnson\",\n  \"email\": \"michael.johnson@shop.com\",\n  \"phone\": \"+1-555-0300\",\n  \"position\": \"Sales Associate\",\n  \"department\": \"Sales\",\n  \"hireDate\": \"2024-01-15\",\n  \"hourlyRate\": 18.50\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/employees",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "employees"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employee Shifts",
+      "description": "Employee shift management",
+      "item": [
+        {
+          "name": "Get All Shifts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/shifts",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "shifts"]
+            }
+          }
+        },
+        {
+          "name": "Create Shift",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": 1,\n  \"shiftType\": \"MORNING\",\n  \"scheduledStartTime\": \"2024-06-15T08:00:00\",\n  \"scheduledEndTime\": \"2024-06-15T16:00:00\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/shifts",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "shifts"]
+            }
+          }
+        },
+        {
+          "name": "Clock In",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/shifts/1/clock-in",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "shifts", "1", "clock-in"]
+            }
+          }
+        },
+        {
+          "name": "Clock Out",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/shifts/1/clock-out",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "shifts", "1", "clock-out"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Coupons",
+      "description": "Discount coupon management",
+      "item": [
+        {
+          "name": "Get All Coupons",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/coupons",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "coupons"]
+            }
+          }
+        },
+        {
+          "name": "Create Coupon",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"SUMMER20\",\n  \"description\": \"Summer Sale - 20% off\",\n  \"discountType\": \"PERCENTAGE\",\n  \"discountValue\": 20.00,\n  \"minimumPurchase\": 50.00,\n  \"maxUses\": 1000,\n  \"validFrom\": \"2024-06-01\",\n  \"validUntil\": \"2024-08-31\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/coupons",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "coupons"]
+            }
+          }
+        },
+        {
+          "name": "Validate Coupon",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/coupons/validate/SUMMER20?purchaseAmount=100",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "coupons", "validate", "SUMMER20"],
+              "query": [{"key": "purchaseAmount", "value": "100"}]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stock Alerts",
+      "description": "Stock alert management",
+      "item": [
+        {
+          "name": "Get All Alerts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/stock-alerts",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "stock-alerts"]
+            }
+          }
+        },
+        {
+          "name": "Get Active Alerts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/stock-alerts/active",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "stock-alerts", "active"]
+            }
+          }
+        },
+        {
+          "name": "Acknowledge Alert",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/stock-alerts/1/acknowledge",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "stock-alerts", "1", "acknowledge"]
+            }
+          }
+        },
+        {
+          "name": "Resolve Alert",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/stock-alerts/1/resolve",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "stock-alerts", "1", "resolve"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Purchase Orders",
+      "description": "Purchase order management",
+      "item": [
+        {
+          "name": "Get All Orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/purchase-orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "purchase-orders"]
+            }
+          }
+        },
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplierId\": 1,\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 100,\n      \"unitPrice\": 1200.00\n    },\n    {\n      \"productId\": 2,\n      \"quantity\": 50,\n      \"unitPrice\": 800.00\n    }\n  ],\n  \"notes\": \"Urgent order for summer season\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/purchase-orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "purchase-orders"]
+            }
+          }
+        },
+        {
+          "name": "Submit Order",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/purchase-orders/1/submit",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "purchase-orders", "1", "submit"]
+            }
+          }
+        },
+        {
+          "name": "Approve Order",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/purchase-orders/1/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "purchase-orders", "1", "approve"]
+            }
+          }
+        },
+        {
+          "name": "Mark as Delivered",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/purchase-orders/1/deliver",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "purchase-orders", "1", "deliver"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer Feedback",
+      "description": "Customer feedback and reviews",
+      "item": [
+        {
+          "name": "Get All Feedback",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/feedback",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "feedback"]
+            }
+          }
+        },
+        {
+          "name": "Create Feedback",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": 1,\n  \"productId\": 1,\n  \"rating\": 5,\n  \"title\": \"Excellent Product!\",\n  \"comment\": \"This laptop exceeded my expectations. Great performance and battery life.\",\n  \"feedbackType\": \"PRODUCT_REVIEW\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/feedback",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "feedback"]
+            }
+          }
+        },
+        {
+          "name": "Get Product Average Rating",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/feedback/product/1/average-rating",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "feedback", "product", "1", "average-rating"]
+            }
+          }
+        },
+        {
+          "name": "Respond to Feedback",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"response\": \"Thank you for your wonderful review! We're glad you love the product.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/feedback/1/respond",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "feedback", "1", "respond"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Revenue Reports",
+      "description": "Revenue and analytics reporting",
+      "item": [
+        {
+          "name": "Get Daily Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reports/revenue/daily?date=2024-06-15",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "reports", "revenue", "daily"],
+              "query": [{"key": "date", "value": "2024-06-15"}]
+            }
+          }
+        },
+        {
+          "name": "Get Weekly Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reports/revenue/weekly?date=2024-06-15",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "reports", "revenue", "weekly"],
+              "query": [{"key": "date", "value": "2024-06-15"}]
+            }
+          }
+        },
+        {
+          "name": "Get Monthly Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reports/revenue/monthly?year=2024&month=6",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "reports", "revenue", "monthly"],
+              "query": [
+                {"key": "year", "value": "2024"},
+                {"key": "month", "value": "6"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Custom Range Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reports/revenue/custom?startDate=2024-01-01&endDate=2024-06-30",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "reports", "revenue", "custom"],
+              "query": [
+                {"key": "startDate", "value": "2024-01-01"},
+                {"key": "endDate", "value": "2024-06-30"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "GraphQL",
+      "description": "GraphQL queries and mutations",
+      "item": [
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query { products { id sku name price quantity category brand } }\"\n}"
+            },
+            "url": {
+              "raw": "{{graphqlUrl}}",
+              "host": ["{{graphqlUrl}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Products with Filter",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetProducts($filter: ProductFilterInput) { products(filter: $filter) { id sku name price quantity category brand } }\",\n  \"variables\": {\n    \"filter\": {\n      \"category\": \"Electronics\",\n      \"inStock\": true,\n      \"minPrice\": 100,\n      \"maxPrice\": 2000\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{graphqlUrl}}",
+              "host": ["{{graphqlUrl}}"]
+            }
+          }
+        },
+        {
+          "name": "Search Products",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query SearchProducts($term: String!) { searchProducts(term: $term) { id sku name description price quantity } }\",\n  \"variables\": {\n    \"term\": \"laptop\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{graphqlUrl}}",
+              "host": ["{{graphqlUrl}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Product by ID",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetProduct($id: ID!) { product(id: $id) { id sku name description price quantity category brand supplierId minStockThreshold } }\",\n  \"variables\": {\n    \"id\": \"1\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{graphqlUrl}}",
+              "host": ["{{graphqlUrl}}"]
+            }
+          }
+        },
+        {
+          "name": "Create Product (Mutation)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation CreateProduct($input: ProductInput!) { createProduct(input: $input) { id sku name price quantity } }\",\n  \"variables\": {\n    \"input\": {\n      \"sku\": \"GQL-001\",\n      \"name\": \"GraphQL Test Product\",\n      \"description\": \"Created via GraphQL\",\n      \"price\": 99.99,\n      \"quantity\": 50,\n      \"category\": \"Test\",\n      \"brand\": \"TestBrand\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{graphqlUrl}}",
+              "host": ["{{graphqlUrl}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Daily Revenue",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query DailyRevenue($date: String!) { dailyRevenue(date: $date) { reportDate totalRevenue totalTransactions averageTransactionValue topSellingProducts { productId productName quantitySold revenue } } }\",\n  \"variables\": {\n    \"date\": \"2024-06-15\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{graphqlUrl}}",
+              "host": ["{{graphqlUrl}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "SOAP - Supplier Price Check",
+      "description": "SOAP endpoint for legacy supplier price check integration",
+      "item": [
+        {
+          "name": "Get Supplier Price",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "text/xml"}],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" \n                  xmlns:sup=\"http://shopmanagement.com/soap/supplier\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <sup:GetSupplierPriceRequest>\n         <sup:supplierCode>SUP-001</sup:supplierCode>\n         <sup:productSku>PROD-001</sup:productSku>\n         <sup:quantity>10</sup:quantity>\n      </sup:GetSupplierPriceRequest>\n   </soapenv:Body>\n</soapenv:Envelope>"
+            },
+            "url": {
+              "raw": "{{soapUrl}}",
+              "host": ["{{soapUrl}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Bulk Supplier Price",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "text/xml"}],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" \n                  xmlns:sup=\"http://shopmanagement.com/soap/supplier\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <sup:GetBulkSupplierPriceRequest>\n         <sup:supplierCode>SUP-001</sup:supplierCode>\n         <sup:items>\n            <sup:productSku>PROD-001</sup:productSku>\n            <sup:quantity>50</sup:quantity>\n         </sup:items>\n         <sup:items>\n            <sup:productSku>PROD-002</sup:productSku>\n            <sup:quantity>25</sup:quantity>\n         </sup:items>\n      </sup:GetBulkSupplierPriceRequest>\n   </soapenv:Body>\n</soapenv:Envelope>"
+            },
+            "url": {
+              "raw": "{{soapUrl}}",
+              "host": ["{{soapUrl}}"]
+            }
+          }
+        },
+        {
+          "name": "Get WSDL",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{soapUrl}}/supplierPrice.wsdl",
+              "host": ["{{soapUrl}}"],
+              "path": ["supplierPrice.wsdl"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health & Actuator",
+      "description": "Application health and monitoring endpoints",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["actuator", "health"]
+            }
+          }
+        },
+        {
+          "name": "Application Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/info",
+              "host": ["{{baseUrl}}"],
+              "path": ["actuator", "info"]
+            }
+          }
+        },
+        {
+          "name": "Metrics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/metrics",
+              "host": ["{{baseUrl}}"],
+              "path": ["actuator", "metrics"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

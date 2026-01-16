@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://shopmanagement.com/soap/supplier"
+           targetNamespace="http://shopmanagement.com/soap/supplier"
+           elementFormDefault="qualified">
+
+    <!-- Request for checking supplier price -->
+    <xs:element name="GetSupplierPriceRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="supplierCode" type="xs:string"/>
+                <xs:element name="productSku" type="xs:string"/>
+                <xs:element name="quantity" type="xs:int" minOccurs="0" default="1"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Response with supplier price information -->
+    <xs:element name="GetSupplierPriceResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="supplierCode" type="xs:string"/>
+                <xs:element name="supplierName" type="xs:string"/>
+                <xs:element name="productSku" type="xs:string"/>
+                <xs:element name="productName" type="xs:string"/>
+                <xs:element name="unitPrice" type="xs:decimal"/>
+                <xs:element name="quantity" type="xs:int"/>
+                <xs:element name="totalPrice" type="xs:decimal"/>
+                <xs:element name="currency" type="xs:string"/>
+                <xs:element name="estimatedDeliveryDays" type="xs:int"/>
+                <xs:element name="inStock" type="xs:boolean"/>
+                <xs:element name="priceValidUntil" type="xs:date"/>
+                <xs:element name="status" type="tns:ResponseStatus"/>
+                <xs:element name="message" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Bulk price request for multiple products -->
+    <xs:element name="GetBulkSupplierPriceRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="supplierCode" type="xs:string"/>
+                <xs:element name="items" type="tns:PriceRequestItem" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Bulk price response -->
+    <xs:element name="GetBulkSupplierPriceResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="supplierCode" type="xs:string"/>
+                <xs:element name="supplierName" type="xs:string"/>
+                <xs:element name="items" type="tns:PriceResponseItem" maxOccurs="unbounded"/>
+                <xs:element name="totalAmount" type="xs:decimal"/>
+                <xs:element name="currency" type="xs:string"/>
+                <xs:element name="status" type="tns:ResponseStatus"/>
+                <xs:element name="message" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Complex types -->
+    <xs:complexType name="PriceRequestItem">
+        <xs:sequence>
+            <xs:element name="productSku" type="xs:string"/>
+            <xs:element name="quantity" type="xs:int"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="PriceResponseItem">
+        <xs:sequence>
+            <xs:element name="productSku" type="xs:string"/>
+            <xs:element name="productName" type="xs:string"/>
+            <xs:element name="unitPrice" type="xs:decimal"/>
+            <xs:element name="quantity" type="xs:int"/>
+            <xs:element name="totalPrice" type="xs:decimal"/>
+            <xs:element name="inStock" type="xs:boolean"/>
+            <xs:element name="estimatedDeliveryDays" type="xs:int"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Status enumeration -->
+    <xs:simpleType name="ResponseStatus">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="SUCCESS"/>
+            <xs:enumeration value="SUPPLIER_NOT_FOUND"/>
+            <xs:enumeration value="PRODUCT_NOT_FOUND"/>
+            <xs:enumeration value="SUPPLIER_INACTIVE"/>
+            <xs:enumeration value="PRICE_UNAVAILABLE"/>
+            <xs:enumeration value="ERROR"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+</xs:schema>
